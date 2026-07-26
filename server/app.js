@@ -10,6 +10,9 @@ app.use(express.json());
 // Permite conexiones desde React
 app.use(cors());
 app.use("/api", productRoutes);
-
+// Ruta raíz para confirmar que el servidor está activo
+app.get('/', (req, res) => {
+  res.send('Servidor ERP corriendo correctamente');
+});
 
 export default app;

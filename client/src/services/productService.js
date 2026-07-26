@@ -19,3 +19,13 @@ export const createProduct = async (producto) => {
     return response.data;
 
 };
+export const updateProduct = async (id, producto) => {
+
+    const response = await axios.put(
+        `${API}/products/${id}`,
+        producto
+    );
+
+    return response.data;
+
+};

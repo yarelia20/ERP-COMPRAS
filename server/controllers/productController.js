@@ -90,3 +90,57 @@ export const createProduct = async (req, res) => {
     }
 
 };
+export const updateProduct = async (req, res) => {
+
+    try {
+
+        const { id } = req.params;
+
+        const {
+            codigo,
+            descripcion,
+            unidad,
+            ultimoPrecio,
+            activo
+        } = req.body;
+
+        const pool = await getConnection();
+
+        await pool
+            .request()
+            .input("Id", id)
+            .input("Codigo", codigo)
+            .input("Descripcion", descripcion)
+            .input("Unidad", unidad)
+            .input("UltimoPrecio", ultimoPrecio)
+            .input("Activo", activo)
+            .query(`
+                UPDATE Productos
+                SET
+                    Codigo = @Codigo,
+                    Descripcion = @Descripcion,
+                    Unidad = @Unidad,
+                    UltimoPrecio = @UltimoPrecio,
+                    Activo = @Activo
+                WHERE Id = @Id
+            `);
+
+        res.json({
+
+            message: "Producto actualizado"
+
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        res.status(500).json({
+
+            message: "Error al actualizar producto"
+
+        });
+
+    }
+
+};

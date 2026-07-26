@@ -1,14 +1,14 @@
 import sql from "mssql";
 
 const config = {
-    server: "127.0.0.1",
-    database: "ERP_LITE",
+    server: 'DESKTOP-525440C',
+    database: "ERPLite",
     user: 'sa',
-    password:'123459',
+    password:'123456789',
     
     options: {
         instanceName: 'SQLEXPRESS',
-        trustedConnection: true,
+        trustedConnection: false,
         trustServerCertificate: true
     }
 };

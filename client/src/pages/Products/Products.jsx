@@ -4,7 +4,7 @@ import ProductToolbar from "../../components/products/ProductToolbar";
 import ProductDialog from "../../components/products/ProductDialog";
 import { useState } from "react";
 import { useEffect } from "react";
-import { getProducts, createProduct } from "../../services/productService";
+import { getProducts, createProduct, updateProduct } from "../../services/productService";
 
 function Products() {
 
@@ -20,15 +20,25 @@ function Products() {
         setOpen(false);
     };
 
-    const handleSaveProduct = async (nuevoProducto) => {
+    const handleSaveProduct = async (producto) => {
 
         try {
 
-            await createProduct(nuevoProducto);
+            if (productoSeleccionado) {
+
+                await updateProduct(productoSeleccionado.id, producto);
+
+            } else {
+
+                await createProduct(producto);
+
+            }
 
             await cargarProductos();
 
             handleClose();
+            setProductoSeleccionado(null);
+
 
         } catch (error) {
 
