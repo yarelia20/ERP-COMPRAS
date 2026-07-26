@@ -4,7 +4,7 @@ import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 
 
-function ProductGrid({ rows, onEdit }) {
+function ProductGrid({ rows, onEdit, onDelete }) {
     const columns = [
         {
             field: "codigo",
@@ -50,7 +50,12 @@ function ProductGrid({ rows, onEdit }) {
                         <EditIcon />
                     </IconButton>
 
-                    <IconButton color="error">
+                    <IconButton color="error"
+                        onClick={() => {
+                            onDelete(params.row);
+                        }}
+                    >
+
 
                         <DeleteIcon />
 

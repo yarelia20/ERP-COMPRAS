@@ -20,7 +20,13 @@ function ProductDialog({ open, onClose, onSave, productoEditar }) {
         ultimoPrecio: "",
         activo: true
     };
-    const [producto, setProducto] = useState( productoInicial );
+    const [producto, setProducto] = useState(productoInicial);
+    const [errors, setErrors] = useState({
+        codigo: "",
+        descripcion: "",
+        unidad: "",
+        ultimoPrecio: ""
+    });
     useEffect(() => {
         console.log(productoEditar);
         if (productoEditar) {
@@ -46,8 +52,52 @@ function ProductDialog({ open, onClose, onSave, productoEditar }) {
         }
 
     }, [productoEditar, open]);
-    const handleSave = () => {
+    const validarFormulario = () => {
 
+        const nuevosErrores = {};
+
+        if (!producto.codigo.trim()) {
+            nuevosErrores.codigo = "El código es obligatorio";
+        }
+
+        if (!producto.descripcion.trim()) {
+            nuevosErrores.descripcion = "La descripción es obligatoria";
+        }
+
+        if (!producto.unidad.trim()) {
+            nuevosErrores.unidad = "La unidad es obligatoria";
+        }
+
+        if (
+            producto.ultimoPrecio === "" ||
+            Number(producto.ultimoPrecio) < 0
+        ) {
+            nuevosErrores.ultimoPrecio =
+                "Ingrese un precio válido";
+        }
+
+        setErrors(nuevosErrores);
+
+        return Object.keys(nuevosErrores).length === 0;
+
+    };
+    const handleChange = (campo, valor) => {
+
+        setProducto({
+            ...producto,
+            [campo]: valor
+        });
+
+        setErrors({
+            ...errors,
+            [campo]: ""
+        });
+
+    };
+    const handleSave = () => {
+        if (!validarFormulario()) {
+            return;
+        }
         console.log(producto);
         onSave(producto);
         setProducto(productoInicial);
@@ -61,7 +111,7 @@ function ProductDialog({ open, onClose, onSave, productoEditar }) {
 
             <DialogTitle>
 
-                {productoEditar  ? "Editar Producto" : "Nuevo Producto"}
+                {productoEditar ? "Editar Producto" : "Nuevo Producto"}
 
             </DialogTitle>
 
@@ -75,11 +125,10 @@ function ProductDialog({ open, onClose, onSave, productoEditar }) {
                             label="Código"
                             fullWidth
                             value={producto.codigo}
+                            error={!!errors.codigo}
+                            helperText={errors.codigo}
                             onChange={(e) =>
-                                setProducto({
-                                    ...producto,
-                                    codigo: e.target.value
-                                })
+                                handleChange("codigo", e.target.value)
                             }
                         />
 
@@ -91,11 +140,10 @@ function ProductDialog({ open, onClose, onSave, productoEditar }) {
                             label="Descripción"
                             fullWidth
                             value={producto.descripcion}
+                            error={!!errors.descripcion}
+                            helperText={errors.descripcion}
                             onChange={(e) =>
-                                setProducto({
-                                    ...producto,
-                                    descripcion: e.target.value
-                                })
+                                handleChange("descripcion", e.target.value)
                             }
                         />
 
@@ -107,11 +155,10 @@ function ProductDialog({ open, onClose, onSave, productoEditar }) {
                             label="Unidad"
                             fullWidth
                             value={producto.unidad}
+                            error={!!errors.unidad}
+                            helperText={errors.unidad}
                             onChange={(e) =>
-                                setProducto({
-                                    ...producto,
-                                    unidad: e.target.value
-                                })
+                                handleChange("unidad", e.target.value)
                             }
                         />
 
@@ -124,11 +171,10 @@ function ProductDialog({ open, onClose, onSave, productoEditar }) {
                             type="number"
                             fullWidth
                             value={producto.ultimoPrecio}
+                            error={!!errors.ultimoPrecio}
+                            helperText={errors.ultimoPrecio}
                             onChange={(e) =>
-                                setProducto({
-                                    ...producto,
-                                    ultimoPrecio: e.target.value
-                                })
+                                handleChange("ultimoPrecio", e.target.value)
                             }
                         />
 
@@ -142,10 +188,7 @@ function ProductDialog({ open, onClose, onSave, productoEditar }) {
                                     checked={producto.activo}
 
                                     onChange={(e) =>
-                                        setProducto({
-                                            ...producto,
-                                            activo: e.target.checked
-                                        })
+                                        handleChange("activo", e.target.checked)
                                     }
                                 />
                             }

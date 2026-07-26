@@ -29,3 +29,12 @@ export const updateProduct = async (id, producto) => {
     return response.data;
 
 };
+export const deleteProduct = async (id) => {
+
+    const response = await axios.delete(
+        `${API}/products/${id}`
+    );
+
+    return response.data;
+
+};

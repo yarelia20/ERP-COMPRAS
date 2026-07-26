@@ -7,7 +7,7 @@ import {
 
 import AddIcon from "@mui/icons-material/Add";
 
-function ProductToolbar({onNew}) {
+function ProductToolbar({onNew, onSearch}) {
 
     return (
         <Box>
@@ -49,6 +49,7 @@ function ProductToolbar({onNew}) {
                     placeholder="Código o descripción"
                     size="small"
                     fullWidth
+                    onChange={(e) => onSearch(e.target.value)}
                 />
 
             </Box>
