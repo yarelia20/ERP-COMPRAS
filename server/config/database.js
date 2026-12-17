@@ -1,16 +1,14 @@
-import sql from "mssql";
+import sql from "mssql/msnodesqlv8.js";
+import dotenv from "dotenv";
+
+dotenv.config();
 
 const config = {
-    server: 'DESKTOP-525440C',
-    database: "ERPLite",
-    user: 'sa',
-    password:'123456789',
-    
-    options: {
-        instanceName: 'SQLEXPRESS',
-        trustedConnection: false,
-        trustServerCertificate: true
-    }
+    connectionString:
+        `Driver={${process.env.DB_DRIVER || "ODBC Driver 17 for SQL Server"}};` +
+        `Server=${process.env.DB_SERVER};` +
+        `Database=${process.env.DB_DATABASE};` +
+        `Trusted_Connection=Yes;`,
 };
 
 export async function getConnection() {
@@ -25,8 +23,8 @@ export async function getConnection() {
 
     } catch (error) {
 
+        console.error("❌ Error al conectar con SQL Server:");
         console.error(error);
 
     }
-
 }
